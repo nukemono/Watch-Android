@@ -1,0 +1,11 @@
+# 開発・検証記録 2026-12-15 (JST)
+- 対象 Web: nukemono/Watch main = a222e094ca1ef828fc57fdb265f175ce5cbbb855 (compare identical)。参照のみ、書き込みなし。
+- 新規リポジトリ: Watch-Android (ユーザー作成時の public 設定を維持)。main 初期コミット d4e0edd6350892e6678ddea44f6ce9dabb726ce1 を保護。作業先 dev/native-prototype。
+- 初期実装 5a15137a37b7302859a795f079720ef4126f39ac: 11系統のネイティブセンサー診断、10秒イベント記録、明示保存、履歴と個別CSV、独立したKotlin太陽時刻推定コア。既存Web版の保存データ・実測CSVは投入しない。
+- JVM単体テスト: PASS。GitHub上の3ファイルのblob SHAとローカル再現ファイルのSHAが一致することを確認して、kotlinc と java -jar で実行。MeasurementCore.kt aa103591d116fb50f3e2dca7fde352c7bd4a56cb、SolarCore.kt 803143c7f89e4acdedce8ce164c3e260b7f98154、CoreTest.kt 5d444e8d3ac4c8c8635ae89cdf6e354dd1419a91。出力: Core checks passed: optical axes, wrap, CSV, readiness, stale/duplicate/motion, solar synthetic round-trip。
+- 合成データの往復試験は実際の太陽測定の正確性、Webとの独立固定入力比較、OS実機検証を保証しない。
+- CI #1 (49476932858): FAIL。sdkmanager: command not found (127)。SDK準備で停止、Androidコンパイル未実行。
+- CI修正 b851dbdd891751db43a3561e00f5ab3274a9f379: Android SDKセットアップ手順を追加。ドキュメントのみの更新ではビルドしない。
+- CI #2 (49477154190): 記録時点 in_progress。最終判定は実行結果を参照。Android SDKがローカル作業環境にないので、実機ビルドはCI依存。
+- 未実装: カメラ/GPS/WMM2025、時刻推定と実測の結合、Web相当の測定品質・モード・磁気バイアス・履歴複数共有・互換CSV。Web同等性未達。次の実装はビルドを確認後に進める。詳細 PARITY.md。
+- 実機の搭載センサー、精度、待機時間、保存の実動作は未確認。APKの配布・Play公開・mainへの統合は未実施。
